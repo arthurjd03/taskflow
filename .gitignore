@@ -1,6 +1,36 @@
-node_modules
-
-src/generated/prisma
-.env
+# Dependências e builds
+node_modules/
 dist/
-next/
+build/
+out/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Prisma Client gerado
+src/generated/prisma/
+
+# Variáveis de ambiente (mantém exemplos versionados)
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Next.js / Vercel / OS
+next-env.d.ts
+.vercel
+.DS_Store
+*.pem
+
+# Logs e gerenciadores de pacotes
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
