@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { ZodError } from "zod";
+import { AppError } from "../errors/app.error";
 
 export function errorMiddleware(
   err: unknown,
@@ -14,8 +15,8 @@ export function errorMiddleware(
     });
   }
 
-  if (err instanceof Error && err.message === "Task não encontrada!") {
-    return res.status(404).json({
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({
       message: err.message,
     });
   }
