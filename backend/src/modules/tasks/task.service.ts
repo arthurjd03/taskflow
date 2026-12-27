@@ -20,12 +20,12 @@ export const taskService = {
   },
 
   async updateTask(id: number, data: UpdateTaskInput) {
-    this.getTaskById(id);
+    await this.getTaskById(id);
     return taskRepository.update(id, data);
   },
 
   async deleteTask(id: number) {
-    this.getTaskById(id);
+    await this.getTaskById(id);
     return await taskRepository.delete(id);
   },
 };
