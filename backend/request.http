@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:3000
+
+### 1. Criar tarefa (espera 201)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Estudar react"
+}
+
+### 2. Listar tarefas (espera 200)
+GET {{baseUrl}}/tasks
+
+### 3. Buscar tarefa por ID (troque 1 pelo id criado)
+GET {{baseUrl}}/tasks/1
+
+### 4. Atualizar tarefa parcialmente (espera 200)
+PATCH {{baseUrl}}/tasks/2
+Content-Type: application/json
+
+{
+  "title": "Criar uma loja do zero",
+  "completed": true
+}
+
+### 5. Erro de validação no body (espera 400 - ZodError)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 6. Erro de validação no param (espera 400 - ZodError)
+GET {{baseUrl}}/tasks/abc
+
+### 7. Recurso inexistente (espera 404 - "Task não encontrada!")
+GET {{baseUrl}}/tasks/999999
+
+### 8. Remover tarefa (espera 204)
+DELETE {{baseUrl}}/tasks/4
